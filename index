@@ -1,0 +1,853 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Baby Shower · María Paz</title>
+<meta name="description" content="Sábado 19 de diciembre · 3:00 PM · Salón comunal Altos de Villa María. Elige tu regalo para María Paz.">
+<meta property="og:title" content="Baby Shower de María Paz 🦋">
+<meta property="og:description" content="Sábado 19 de diciembre · 3:00 PM. ¡Elige tu regalo para María Paz!">
+<meta property="og:image" content="invitacion.jpg">
+<meta name="theme-color" content="#f8f1ef">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Italiana&family=Kaushan+Script&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f8f1ef;          /* crema rosado de la invitación */
+  --paper:#fffaf8;
+  --pink:#de9aa7;        /* BABY Shower */
+  --pink-d:#c97f8f;
+  --pink-l:#f6dde2;
+  --pink-xl:#fbeef0;
+  --brown:#d0607f;       /* María Paz · rosa intenso */
+  --brown-d:#b04a68;
+  --ink:#4a4545;         /* textos grises */
+  --muted:#8a8180;
+  --leaf:#a9b79a;
+  --line:#e9d6d6;
+  --shadow:0 10px 30px rgba(176,74,104,.10);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{
+  font-family:'Poppins',system-ui,sans-serif;color:var(--ink);background:var(--bg);
+  min-height:100vh;overflow-x:hidden;
+  background-image:
+    radial-gradient(60% 40% at 10% 20%, rgba(246,221,226,.65), transparent 70%),
+    radial-gradient(50% 35% at 95% 55%, rgba(246,221,226,.5), transparent 70%),
+    radial-gradient(45% 30% at 20% 90%, rgba(233,214,214,.45), transparent 70%);
+  background-attachment:fixed;
+}
+button{font-family:inherit;cursor:pointer}
+.serif{font-family:'Italiana',serif}
+.script{font-family:'Kaushan Script',cursive}
+
+/* ───────── Mariposas de fondo ───────── */
+#butterflies{position:fixed;inset:0;pointer-events:none;z-index:0;overflow:hidden}
+.bf{position:absolute;left:0;top:0;will-change:transform;opacity:.9}
+.bf svg{display:block;width:100%;height:auto;overflow:visible}
+.bf .wl{transform-origin:50% 50%;animation:flapL var(--flap,.5s) ease-in-out infinite alternate}
+.bf .wr{transform-origin:50% 50%;animation:flapR var(--flap,.5s) ease-in-out infinite alternate}
+@keyframes flapL{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+@keyframes flapR{from{transform:scaleX(1)}to{transform:scaleX(.25)}}
+@media (prefers-reduced-motion:reduce){.bf .wl,.bf .wr{animation:none}}
+
+/* ───────── Estructura ───────── */
+.wrap{position:relative;z-index:1;max-width:480px;margin:0 auto;padding:0 18px calc(20px + env(safe-area-inset-bottom))}
+.view{display:none;animation:fadeIn .45s ease}
+.view.on{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+/* Recortes de la invitación (una sola imagen: invitacion.jpg 759×1350) */
+.crop{background-image:url('invitacion.jpg');background-repeat:no-repeat;mix-blend-mode:multiply}
+.band-top{
+  margin:0 -18px;aspect-ratio:759/285;background-size:100% auto;background-position:50% 0;
+  -webkit-mask-image:linear-gradient(#000 70%,transparent);mask-image:linear-gradient(#000 70%,transparent);
+}
+.band-bottom{
+  margin:10px -18px 0;aspect-ratio:759/400;background-size:100% auto;background-position:50% 100%;
+  -webkit-mask-image:linear-gradient(transparent,#000 30%);mask-image:linear-gradient(transparent,#000 30%);
+}
+.band-mini{
+  margin:0 -18px;aspect-ratio:759/200;background-size:100% auto;background-position:50% 0;opacity:.9;
+  -webkit-mask-image:linear-gradient(#000 40%,transparent);mask-image:linear-gradient(#000 40%,transparent);
+}
+
+/* ───────── Portada ───────── */
+.hero{text-align:center;margin-top:-34px}
+.t-baby{font-family:'Italiana',serif;font-weight:400;color:var(--pink);font-size:clamp(64px,19vw,92px);letter-spacing:.02em;line-height:.85;margin:0}
+.t-shower{font-family:'Kaushan Script',cursive;color:var(--pink);font-size:clamp(46px,13vw,62px);line-height:.9;margin:-8px 0 14px}
+.kicker{font-size:13.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);margin:6px auto 0;max-width:290px;line-height:1.55}
+.t-name{font-family:'Kaushan Script',cursive;color:var(--brown);font-weight:400;font-size:clamp(56px,16.5vw,80px);line-height:1;margin:2px 0 8px;
+  text-shadow:0 2px 0 rgba(255,255,255,.6)}
+.lead{font-size:15px;line-height:1.55;max-width:330px;margin:0 auto 14px;color:var(--ink)}
+.daterow{display:flex;justify-content:center;align-items:center;gap:12px;font-family:'Italiana',serif;font-size:clamp(28px,8vw,36px);color:var(--ink)}
+.daterow i{width:1.5px;height:44px;background:#9a9090;display:block}
+.hr{height:1.5px;background:#b4abab;width:78%;margin:10px auto 8px}
+.hora{font-family:'Italiana',serif;font-size:26px;margin:0;color:var(--ink);letter-spacing:.03em}
+.lugar{font-family:'Italiana',serif;font-size:19px;line-height:1.2;margin:2px 0 0;color:var(--ink)}
+
+/* ───────── Botones ───────── */
+.menu{display:grid;gap:12px;margin:26px 0 6px}
+.main-btn{
+  display:flex;align-items:center;justify-content:center;gap:10px;width:100%;
+  border:0;border-radius:999px;padding:16px 22px;font-size:15.5px;font-weight:500;letter-spacing:.02em;
+  color:#fff;background:linear-gradient(180deg,#e07f98,var(--brown-d));box-shadow:0 8px 20px rgba(176,74,104,.28);
+  text-decoration:none;transition:transform .15s, box-shadow .15s, opacity .15s;
+}
+.main-btn:active{transform:scale(.98)}
+.main-btn:disabled{opacity:.55;cursor:default}
+.main-btn.pink{background:linear-gradient(180deg,var(--pink),var(--pink-d));box-shadow:0 8px 20px rgba(201,127,143,.3)}
+.main-btn.ghost{background:var(--paper);color:var(--brown);border:1.5px solid var(--pink);box-shadow:none}
+.main-btn .ico{font-size:18px}
+.link-btn{background:none;border:0;color:var(--brown);font-size:14px;text-decoration:underline;text-underline-offset:3px;padding:8px;margin:4px auto 0;display:block}
+.back{display:inline-flex;align-items:center;gap:6px;background:var(--paper);border:1.5px solid var(--line);color:var(--brown);
+  border-radius:999px;padding:9px 16px;font-size:14px;margin:16px 0 4px;box-shadow:var(--shadow)}
+
+/* ───────── Secciones ───────── */
+.sec-title{text-align:center;margin:8px 0 4px}
+.sec-title .script{color:var(--brown);font-size:40px;line-height:1.05;display:block}
+.sec-title small{display:block;color:var(--muted);font-size:13.5px;margin-top:6px;line-height:1.5}
+.card{background:rgba(255,250,248,.88);backdrop-filter:blur(4px);border:1px solid var(--line);border-radius:22px;padding:18px;box-shadow:var(--shadow)}
+
+/* Progreso */
+.progress{margin:14px 0 10px;text-align:center;font-size:13px;color:var(--muted)}
+.bar{height:8px;background:var(--pink-xl);border-radius:99px;overflow:hidden;margin-top:6px;border:1px solid var(--line)}
+.bar>i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--brown));border-radius:99px;transition:width .6s}
+
+/* Filtros */
+.chips{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1.5px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:7px 13px;font-size:13px}
+.chip.on{background:var(--pink);border-color:var(--pink);color:#fff}
+
+.cat{font-family:'Italiana',serif;font-size:24px;color:var(--brown);margin:18px 4px 8px}
+.gift{background:rgba(255,250,248,.92);border:1px solid var(--line);border-radius:20px;padding:14px 14px 10px;margin-bottom:12px;box-shadow:0 6px 18px rgba(176,74,104,.07);transition:border-color .2s, box-shadow .2s}
+.gift.sel{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-l)}
+.gift.full{opacity:.7}
+.gift h4{margin:0;font-size:15px;font-weight:600;color:var(--ink);line-height:1.35}
+.gift h4 small{display:block;font-weight:400;color:var(--pink-d);font-size:13px;margin-top:2px}
+.gift .meta{font-size:12px;color:var(--muted);margin:4px 0 8px}
+.slot{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:1px dashed var(--line);background:#fff;border-radius:12px;padding:9px 11px;margin:6px 0;font-size:14px;color:var(--ink)}
+.slot .dot{width:20px;height:20px;border-radius:50%;border:2px solid var(--pink);flex:0 0 auto;display:grid;place-items:center;font-size:11px;color:#fff}
+.slot.free:hover{border-color:var(--pink)}
+.slot.picked{border-style:solid;border-color:var(--pink);background:var(--pink-xl)}
+.slot.picked .dot{background:var(--pink)}
+.slot.taken{border-style:solid;background:#f7efed;color:var(--muted);cursor:default}
+.slot.taken .dot{border:0;width:auto;height:auto;font-size:14px}
+.slot.mine{background:#fdeef1;border-color:var(--pink);color:var(--brown);font-weight:500}
+.slot .who{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+.sticky{position:sticky;bottom:12px;z-index:5;margin-top:10px;display:none}
+.sticky.on{display:block;animation:fadeIn .3s}
+
+/* Info */
+.count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;text-align:center;margin:12px 0 4px}
+.count div{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:12px 4px}
+.count b{display:block;font-family:'Italiana',serif;font-size:34px;color:var(--brown);line-height:1}
+.count span{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+.info-row{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid var(--line)}
+.info-row:last-child{border:0}
+.info-row .em{font-size:22px;width:30px;text-align:center}
+.info-row b{display:block;font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--pink-d);font-weight:600}
+.info-row p{margin:2px 0 0;font-size:15px}
+.stack{display:grid;gap:10px;margin-top:14px}
+.invite{width:100%;border-radius:18px;display:block;box-shadow:var(--shadow);margin-top:14px}
+
+/* Formularios */
+label.f{display:block;font-size:13px;color:var(--muted);margin:12px 2px 6px}
+.inp{width:100%;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:13px 14px;font:inherit;font-size:16px;color:var(--ink);outline:none}
+.inp:focus{border-color:var(--pink);box-shadow:0 0 0 3px var(--pink-l)}
+textarea.inp{min-height:84px;resize:vertical}
+.seg{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.seg label{position:relative}
+.seg input{position:absolute;opacity:0}
+.seg span{display:block;text-align:center;border:1.5px solid var(--line);background:#fff;border-radius:14px;padding:12px 6px;font-size:14px}
+.seg input:checked+span{border-color:var(--pink);background:var(--pink-xl);color:var(--brown);font-weight:500}
+.msg-err{color:#b4484a;font-size:13.5px;text-align:center;margin:10px 0 0}
+.msg-ok{color:#5f7a55;font-size:13.5px;text-align:center}
+
+/* Modal */
+#modal{position:fixed;inset:0;z-index:50;display:none;align-items:flex-end;justify-content:center;background:rgba(74,69,69,.38);backdrop-filter:blur(3px)}
+#modal.open{display:flex}
+#sheet{position:relative;width:100%;max-width:480px;max-height:92vh;overflow:auto;background:var(--paper);border-radius:26px 26px 0 0;padding:24px 20px calc(24px + env(safe-area-inset-bottom));animation:up .35s ease}
+@media (min-width:560px){#modal{align-items:center}#sheet{border-radius:26px}}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.x{position:absolute;right:14px;top:12px;border:0;background:var(--pink-xl);color:var(--brown);width:36px;height:36px;border-radius:50%;font-size:18px}
+#sheet.locked .x{display:none}
+#sheet h3{font-family:'Kaushan Script',cursive;color:var(--brown);font-weight:400;font-size:32px;margin:4px 0 6px;text-align:center}
+.sub{color:var(--muted);text-align:center;font-size:14px;margin:0 0 6px;line-height:1.5}
+.picklist{list-style:none;padding:0;margin:10px 0}
+.picklist li{background:var(--pink-xl);border-radius:12px;padding:9px 12px;margin:6px 0;font-size:14px}
+.thanks{text-align:center}
+.big{font-size:44px;line-height:1}
+.code{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#fff;border:2px dashed var(--pink);border-radius:16px;padding:12px 14px;margin:14px 0 4px;text-align:left}
+.code b{font-family:'Italiana',serif;font-size:30px;letter-spacing:.18em;color:var(--brown)}
+.code small{display:block;font-size:12px;color:var(--muted)}
+.code button{border:0;background:var(--pink);color:#fff;border-radius:999px;padding:8px 14px;font-size:13px}
+.must{margin-top:18px;text-align:left;border-top:1px solid var(--line);padding-top:16px}
+.must-head{text-align:center;margin-bottom:4px}
+.must-head span{display:inline-block;background:var(--pink);color:#fff;border-radius:999px;padding:3px 12px;font-size:12px;letter-spacing:.08em}
+.must-head b{display:block;font-family:'Italiana',serif;font-size:28px;color:var(--brown);font-weight:400;margin-top:6px}
+.must-head small{color:var(--muted);font-size:13px}
+.must-done{text-align:center;padding:6px 0 12px}
+.must-done b{display:block;font-family:'Kaushan Script',cursive;color:var(--brown);font-weight:400;font-size:28px;margin-top:6px}
+.must-done small{color:var(--muted)}
+
+/* Mis reservas */
+.mine-item{display:flex;flex-wrap:wrap;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 12px;margin:8px 0}
+.mine-item span{flex:1 1 100%;font-size:14px;line-height:1.35}
+.mini{border:1.5px solid var(--line);background:var(--paper);color:var(--brown);border-radius:999px;padding:6px 11px;font-size:12.5px}
+.mini.del{color:#b4484a}
+
+/* Música */
+#music{position:fixed;right:14px;top:calc(14px + env(safe-area-inset-top));z-index:40;width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);
+  background:rgba(255,250,248,.92);box-shadow:var(--shadow);font-size:20px;display:grid;place-items:center;color:var(--brown)}
+#music.playing{animation:pulse 2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(222,154,167,.2)}}
+#hint{position:fixed;right:14px;top:calc(68px + env(safe-area-inset-top));z-index:40;background:var(--paper);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:12.5px;color:var(--brown);box-shadow:var(--shadow);transition:opacity .5s}
+
+/* Toast */
+#toast{position:fixed;left:50%;bottom:calc(22px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(30px);opacity:0;z-index:60;background:var(--brown);color:#fff;padding:11px 18px;border-radius:999px;font-size:14px;transition:.3s;max-width:90vw;text-align:center}
+#toast.on{opacity:1;transform:translateX(-50%)}
+
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.5);border-top-color:#fff;border-radius:50%;display:inline-block;animation:sp 1s linear infinite;vertical-align:-3px}
+@keyframes sp{to{transform:rotate(360deg)}}
+.loading{text-align:center;color:var(--muted);padding:30px 0;font-size:14px}
+
+/* Confeti */
+.conf{position:fixed;top:-30px;z-index:70;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+
+/* Pie */
+footer{text-align:center;position:relative;z-index:1}
+.firma{font-size:12.5px;color:var(--muted);margin:4px 0 10px;line-height:1.6}
+.firma b{color:var(--brown);font-weight:600}
+.wa{display:inline-flex;align-items:center;gap:10px;background:var(--paper);border:1.5px solid var(--line);border-radius:999px;padding:10px 18px;text-decoration:none;color:var(--ink);font-size:13px;box-shadow:var(--shadow)}
+.isologo{display:inline-block;margin:6px 0 2px;border-radius:16px;box-shadow:0 8px 20px rgba(0,0,0,.18);transition:transform .2s}
+.isologo:hover,.isologo:active{transform:scale(1.06) rotate(-3deg)}
+.isologo img{display:block;width:64px;height:64px;border-radius:16px}
+.firma a{color:inherit;text-decoration:none}
+.wa svg{width:18px;height:18px;fill:#25d366}
+</style>
+</head>
+<body>
+
+<div id="butterflies" aria-hidden="true"></div>
+<audio id="bgm" src="musica.mp3" loop preload="auto"></audio>
+<button id="music" aria-label="Música">🎵</button>
+<div id="hint">Toca para escuchar 🎶</div>
+
+<main class="wrap">
+
+  <!-- ═════════ PORTADA / MENÚ ═════════ -->
+  <section class="view on" id="v-home">
+    <div class="crop band-top" role="img" aria-label="Moño rosado y flores"></div>
+    <div class="hero">
+      <h1 class="t-baby">BABY</h1>
+      <div class="t-shower">Shower</div>
+      <p class="kicker">Estás invitado al baby shower de</p>
+      <h2 class="t-name">María Paz</h2>
+      <p class="lead">Con mucho amor y alegría queremos compartir contigo la llegada de nuestra pequeña milagro.</p>
+      <div class="daterow"><span>Sábado</span><i></i><span>19</span><i></i><span>Diciembre</span></div>
+      <div class="hr"></div>
+      <p class="hora">HORA: 3:00 PM</p>
+      <p class="lugar">Salón comunal - Altos de Villa María<br>manzana H - Calle 10 No 32-55</p>
+    </div>
+    <nav class="menu">
+      <button class="main-btn" data-go="regalos"><span class="ico">🎁</span> Elige aquí un regalo para María Paz</button>
+      <button class="main-btn" data-go="info"><span class="ico">🦋</span> Información del evento</button>
+      <button class="main-btn" data-go="rsvp"><span class="ico">💌</span> Confirma tu asistencia</button>
+      <button class="link-btn" data-go="mis">Ver, editar o cambiar mi regalo</button>
+    </nav>
+  </section>
+
+  <!-- ═════════ REGALOS ═════════ -->
+  <section class="view" id="v-regalos">
+    <button class="back" data-go="home">← Volver al menú</button>
+    <div class="sec-title">
+      <span class="script">Elige un regalo para María Paz</span>
+      <small>Toca una línea disponible para elegirla. Puedes escoger uno o varios regalos.<br>Cuando alguien reserva, su nombre queda con 🔒 y ese cupo se bloquea.</small>
+    </div>
+    <div class="progress"><span id="progTxt">Cargando lista…</span><div class="bar"><i id="progBar"></i></div></div>
+    <div class="chips" id="chips"></div>
+    <div id="list"><div class="loading"><span class="spin" style="border-color:var(--pink-l);border-top-color:var(--pink)"></span> Cargando regalos…</div></div>
+    <div class="sticky" id="sticky"><button class="main-btn pink" id="goReserve">Reservar</button></div>
+  </section>
+
+  <!-- ═════════ INFORMACIÓN ═════════ -->
+  <section class="view" id="v-info">
+    <button class="back" data-go="home">← Volver al menú</button>
+    <div class="sec-title"><span class="script">Información del evento</span><small id="countLbl">Falta muy poquito para conocer a María Paz</small></div>
+    <div class="count" id="count">
+      <div><b id="cd-d">0</b><span>Días</span></div>
+      <div><b id="cd-h">0</b><span>Horas</span></div>
+      <div><b id="cd-m">0</b><span>Min</span></div>
+      <div><b id="cd-s">0</b><span>Seg</span></div>
+    </div>
+    <div class="card" style="margin-top:12px">
+      <div class="info-row"><div class="em">📅</div><div><b>Fecha</b><p>Sábado 19 de diciembre de 2026</p></div></div>
+      <div class="info-row"><div class="em">🕒</div><div><b>Hora</b><p>3:00 PM</p></div></div>
+      <div class="info-row"><div class="em">📍</div><div><b>Lugar</b><p>Salón comunal - Altos de Villa María<br>Manzana H - Calle 10 No 32-55</p></div></div>
+    </div>
+    <div class="stack">
+      <a class="main-btn" id="mapBtn" target="_blank" rel="noopener"><span class="ico">🗺️</span> Cómo llegar</a>
+      <a class="main-btn ghost" id="calBtn" target="_blank" rel="noopener"><span class="ico">🗓️</span> Agregar a mi calendario</a>
+    </div>
+    <img class="invite" src="invitacion.jpg" alt="Invitación al baby shower de María Paz" loading="lazy">
+  </section>
+
+  <!-- ═════════ ASISTENCIA ═════════ -->
+  <section class="view" id="v-rsvp">
+    <button class="back" data-go="home">← Volver al menú</button>
+    <div class="sec-title"><span class="script">Confirma tu asistencia</span><small>Nos ayuda mucho saber cuántos nos acompañarán 💗</small></div>
+    <div class="card" id="rsvpForm" style="margin-top:12px">
+      <label class="f" for="r-name">Tu nombre</label>
+      <input class="inp" id="r-name" maxlength="60" autocomplete="name" placeholder="Ej. Pipe y Ju">
+      <label class="f">¿Asistirás al baby shower?</label>
+      <div class="seg" id="r-seg">
+        <label><input type="radio" name="r-asiste" value="Sí"><span>¡Sí, allá estaré! 💗</span></label>
+        <label><input type="radio" name="r-asiste" value="No"><span>No podré ir</span></label>
+      </div>
+      <div id="r-people-wrap" hidden>
+        <label class="f" for="r-people">¿Cuántas personas (contándote)?</label>
+        <select class="inp" id="r-people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      </div>
+      <label class="f" for="r-msg">Mensaje para los papás (opcional)</label>
+      <textarea class="inp" id="r-msg" maxlength="400" placeholder="Unas palabras bonitas para María Paz…"></textarea>
+      <button class="main-btn" id="r-go" style="margin-top:16px">Confirmar asistencia</button>
+      <p class="msg-err" id="r-err" hidden></p>
+    </div>
+  </section>
+
+  <!-- ═════════ MIS RESERVAS ═════════ -->
+  <section class="view" id="v-mis">
+    <button class="back" data-go="home">← Volver al menú</button>
+    <div class="sec-title"><span class="script">Mi regalo</span><small>Con tu código personal puedes cambiar tu nombre, eliminar o cambiar tu regalo.</small></div>
+    <div id="misBox" class="card" style="margin-top:12px"></div>
+  </section>
+
+  <footer>
+    <div class="crop band-bottom" role="img" aria-label="Conejita con tutú rosado, mariposa y flores"></div>
+    <a class="isologo" href="https://hopedesing.github.io/Servicios/" target="_blank" rel="noopener" aria-label="Conoce HOPE, servicios creativos y digitales">
+      <img src="hope.png" alt="Isologo de HOPE" width="64" height="64">
+    </a>
+    <p class="firma">Desarrollado por <a href="https://hopedesing.github.io/Servicios/" target="_blank" rel="noopener"><b>Hope</b></a> · Julieth Rivera 2026<br>Conoce nuestro portafolio</p>
+    <a class="wa" href="https://wa.me/573134434880?text=Hola%20Hope%2C%20vi%20la%20p%C3%A1gina%20del%20baby%20shower%20de%20Mar%C3%ADa%20Paz%20y%20quiero%20conocer%20su%20portafolio" target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.6.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3z"/></svg>
+      WhatsApp 313 443 4880
+    </a>
+  </footer>
+</main>
+
+<div id="modal"><div id="sheet"></div></div>
+<div id="toast"></div>
+
+<script>
+/* ═══════════════════════ CONFIGURACIÓN ═══════════════════════ */
+// 👉 Pega aquí la URL /exec de tu implementación de Apps Script
+const API = 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT';
+const EVENTO = {
+  nombre: 'María Paz',
+  fecha: new Date('2026-12-19T15:00:00-05:00'),
+  fin:   new Date('2026-12-19T19:00:00-05:00'),
+  textoFecha: 'Sábado 19 de diciembre · 3:00 PM',
+  lugar: 'Salón comunal - Altos de Villa María, Manzana H - Calle 10 No 32-55',
+  mapa: 'https://maps.app.goo.gl/AVf7byY88LUkxuzt9',
+};
+const PREF = 'mp_'; // prefijo de almacenamiento (distinto al de Joaquín)
+
+/* ═══════════════════════ Utilidades ═══════════════════════ */
+const $ = s => document.querySelector(s);
+const $$ = s => Array.from(document.querySelectorAll(s));
+const esc = s => String(s ?? '').replace(/^'/, '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const store = {
+  get(k){ try{ return localStorage.getItem(PREF + k) || ''; }catch(e){ return ''; } },
+  set(k, v){ try{ localStorage.setItem(PREF + k, v); }catch(e){} },
+  del(k){ try{ localStorage.removeItem(PREF + k); }catch(e){} },
+};
+const rid = () => Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+function toast(t){ const el = $('#toast'); el.textContent = t; el.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('on'), 2800); }
+function splitGift(name){
+  const i = String(name).indexOf(' + ');
+  return i < 0 ? { a: name, b: '' } : { a: name.slice(0, i), b: '+ ' + name.slice(i + 3) };
+}
+
+/* ═══════════════════════ API ═══════════════════════ */
+function apiListo(){ return /^https:\/\/script\.google\.com\//.test(API); }
+async function apiGet(params = {}){
+  if (!apiListo()) throw new Error('Falta pegar la URL de Apps Script en index.html');
+  const q = new URLSearchParams(Object.assign({ t: Date.now() }, params));
+  const r = await fetch(API + '?' + q.toString());
+  const j = await r.json();
+  if (!j.ok) throw new Error(j.error || 'Error');
+  return j;
+}
+async function apiPost(body){
+  if (!apiListo()) throw new Error('Falta pegar la URL de Apps Script en index.html');
+  const r = await fetch(API, { method: 'POST', body: JSON.stringify(body) }); // text/plain: sin preflight CORS
+  const j = await r.json();
+  if (!j.ok) { const e = new Error(j.error || 'Error'); e.data = j; throw e; }
+  return j;
+}
+
+/* ═══════════════════════ Mis reservas (local) ═══════════════════════ */
+const Mis = {
+  clave(){ return store.get('clave'); },
+  get(){ try{ return JSON.parse(store.get('mis') || '{}'); }catch(e){ return {}; } },
+  set(d){
+    if (d.clave) store.set('clave', d.clave);
+    if (d.nombre) store.set('nombre', d.nombre);
+    store.set('mis', JSON.stringify({ clave: d.clave || this.clave(), nombre: d.nombre || store.get('nombre'), items: d.items || [] }));
+  },
+  ids(){ return new Set((this.get().items || []).map(x => x.id)); },
+};
+
+/* ═══════════════════════ Navegación ═══════════════════════ */
+let vista = 'home';
+function ir(v){
+  vista = v;
+  const hn = document.getElementById('hint'); if (hn && v !== 'home') hn.remove();
+  $$('.view').forEach(s => s.classList.toggle('on', s.id === 'v-' + v));
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+  if (v === 'regalos') cargar();
+  if (v === 'mis') pintarMis(true);
+  if (v === 'rsvp') pintarRsvp();
+  if (location.hash.slice(1) !== v) history.replaceState(null, '', v === 'home' ? location.pathname + location.search : '#' + v);
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-go]');
+  if (b) { e.preventDefault(); ir(b.dataset.go); }
+});
+
+/* ═══════════════════════ Regalos ═══════════════════════ */
+let regalos = [], elegidos = new Set(), filtro = 'Todos', cargando = false;
+
+async function cargar(silencioso){
+  if (cargando) return; cargando = true;
+  try{
+    const j = await apiGet({ action: 'list' });
+    regalos = j.regalos || [];
+    pintar();
+  }catch(e){
+    if (!silencioso) $('#list').innerHTML = `<div class="card loading">No pudimos cargar la lista 😔<br><small>${esc(e.message)}</small><br><br><button class="main-btn ghost" onclick="cargar()">Intentar de nuevo</button></div>`;
+  }finally{ cargando = false; }
+}
+
+function pintar(){
+  const mios = Mis.ids();
+  const total = regalos.reduce((s, g) => s + g.cupos.length, 0);
+  const tomados = regalos.reduce((s, g) => s + g.cupos.filter(c => c.nombre).length, 0);
+  $('#progTxt').textContent = `${tomados} de ${total} regalos ya tienen dueño 🦋`;
+  $('#progBar').style.width = (total ? (tomados / total * 100) : 0) + '%';
+
+  const cats = ['Todos', 'Disponibles', ...Array.from(new Set(regalos.map(g => g.categoria)))];
+  $('#chips').innerHTML = cats.map(c => `<button class="chip ${c === filtro ? 'on' : ''}" data-f="${esc(c)}">${esc(c)}</button>`).join('');
+  $$('#chips .chip').forEach(b => b.onclick = () => { filtro = b.dataset.f; pintar(); });
+
+  // limpia elegidos que se agotaron
+  elegidos.forEach(id => { const g = regalos.find(x => x.id === id); if (!g || !g.cupos.some(c => !c.nombre)) elegidos.delete(id); });
+
+  let html = '', catActual = '';
+  regalos.forEach(g => {
+    const libres = g.cupos.filter(c => !c.nombre).length;
+    if (filtro === 'Disponibles' && !libres) return;
+    if (!['Todos', 'Disponibles'].includes(filtro) && g.categoria !== filtro) return;
+    if (g.categoria !== catActual){ catActual = g.categoria; html += `<div class="cat">${esc(catActual)}</div>`; }
+    const n = splitGift(g.regalo), sel = elegidos.has(g.id);
+    let marcado = false;
+    const slots = g.cupos.map(c => {
+      if (c.nombre){
+        const mio = mios.has(g.id) && c.nombre.replace(/^'/, '') === (Mis.get().nombre || '');
+        return `<div class="slot taken ${mio ? 'mine' : ''}"><span class="dot">${mio ? '🦋' : '🔒'}</span><span class="who">${esc(c.nombre)}${mio ? ' (tú)' : ''}</span></div>`;
+      }
+      if (sel && !marcado){ marcado = true;
+        return `<button class="slot free picked" data-id="${g.id}"><span class="dot">✓</span><span class="who">¡Elegido! Toca para quitar</span></button>`; }
+      return `<button class="slot free" data-id="${g.id}"><span class="dot"></span><span class="who">Disponible — toca para elegir</span></button>`;
+    }).join('');
+    html += `<div class="gift ${sel ? 'sel' : ''} ${libres ? '' : 'full'}">
+      <h4>${esc(n.a)}${n.b ? `<small>${esc(n.b)}</small>` : ''}</h4>
+      <div class="meta">${libres ? `${libres} de ${g.cupos.length} disponible${libres > 1 ? 's' : ''}` : '¡Completo! Gracias 💗'}</div>
+      ${slots}</div>`;
+  });
+  $('#list').innerHTML = html || '<div class="card loading">No hay regalos en este filtro 🦋</div>';
+  $$('#list .slot.free').forEach(b => b.onclick = () => {
+    const id = b.dataset.id;
+    if (elegidos.has(id)) elegidos.delete(id);
+    else {
+      if (Mis.ids().has(id)) { toast('Ya tienes reservado este regalo 💗'); return; }
+      elegidos.add(id);
+    }
+    pintar();
+  });
+  $('#sticky').classList.toggle('on', elegidos.size > 0);
+  $('#goReserve').textContent = `Reservar ${elegidos.size} regalo${elegidos.size > 1 ? 's' : ''} 🎁`;
+}
+$('#goReserve').onclick = abrirReserva;
+
+/* ═══════════════════════ Modal ═══════════════════════ */
+let obligatorio = false;
+function abrirModal(html){ $('#sheet').innerHTML = `<button class="x" onclick="cerrarModal()" aria-label="Cerrar">✕</button>` + html; $('#modal').classList.add('open'); }
+function cerrarModal(){ if (obligatorio) { toast('Primero confirma tu asistencia 💌'); return; } $('#modal').classList.remove('open'); $('#sheet').classList.remove('locked'); }
+$('#modal').addEventListener('click', e => { if (e.target.id === 'modal') cerrarModal(); });
+
+let reqPendiente = null;
+function abrirReserva(){
+  const lista = regalos.filter(g => elegidos.has(g.id));
+  abrirModal(`
+    <h3>Tu regalo para María Paz</h3>
+    <p class="sub">Vas a reservar:</p>
+    <ul class="picklist">${lista.map(g => `<li>🎁 ${esc(g.regalo)}</li>`).join('')}</ul>
+    <label class="f" for="m-name">Tu nombre (así aparecerá en la lista)</label>
+    <input class="inp" id="m-name" maxlength="60" autocomplete="name" placeholder="Ej. Pipe y Ju" value="${esc(store.get('nombre'))}">
+    <label class="f" for="m-msg">Mensaje para los papás (opcional, solo ellos lo ven)</label>
+    <textarea class="inp" id="m-msg" maxlength="400" placeholder="Con cariño para María Paz…"></textarea>
+    <button class="main-btn" id="m-go" style="margin-top:16px">Confirmar reserva</button>
+    <p class="msg-err" id="m-err" hidden></p>`);
+  reqPendiente = null;
+  $('#m-go').onclick = enviarReserva;
+}
+
+async function enviarReserva(){
+  const btn = $('#m-go'), err = $('#m-err');
+  const nombre = $('#m-name').value.trim(), mensaje = $('#m-msg').value.trim();
+  if (nombre.length < 2){ err.textContent = 'Escribe tu nombre, por favor 🦋'; err.hidden = false; return; }
+  err.hidden = true; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Reservando…';
+  reqPendiente = reqPendiente || rid(); // mismo id si se reintenta: no se duplica
+  try{
+    const j = await apiPost({ action: 'reserve', nombre, mensaje, ids: Array.from(elegidos), clave: Mis.clave(), reqId: reqPendiente });
+    reqPendiente = null;
+    Mis.set({ clave: j.clave, nombre, items: j.items });
+    store.set('nombre', nombre);
+    regalos = j.regalos || regalos; elegidos.clear(); pintar();
+    const ok = j.reservados || [], no = j.agotados || [], ya = j.yaTenias || [];
+    $('#sheet').innerHTML = `<button class="x" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
+      <div class="thanks">
+        <div class="big">${ok.length ? '🦋' : '😔'}</div>
+        <h3>${ok.length ? '¡Gracias, ' + esc(nombre.split(' ')[0]) + '!' : 'Ups…'}</h3>
+        ${ok.length ? `<p class="sub">Tu regalo quedó reservado y bloqueado a tu nombre:</p><ul class="picklist">${ok.map(r => `<li>🔒 ${esc(r.regalo)}</li>`).join('')}</ul>` : ''}
+        ${no.length ? `<p class="msg-err">Alguien acaba de tomar el último cupo de: ${no.map(r => esc(r.regalo)).join(', ')}. Elige otro 💗</p>` : ''}
+        ${ya.length && !ok.length ? `<p class="sub">Ya tenías reservado este regalo.</p>` : ''}
+        ${j.clave ? `<div class="code"><div><small>Tu código personal</small><b>${esc(j.clave)}</b><small>Guárdalo para editar o cambiar tu regalo</small></div><button onclick="copiar('${esc(j.clave)}')">Copiar</button></div>` : ''}
+        ${ok.length && !store.get('rsvp') ? formAsistenciaHTML(nombre) : `<button class="main-btn" style="margin-top:14px" onclick="cerrarModal()">${ok.length ? 'Ver la lista' : 'Elegir otro regalo'}</button>`}
+      </div>`;
+    if (ok.length && !store.get('rsvp')) activarAsistenciaObligatoria();
+    if (ok.length) celebrar();
+  }catch(e){
+    btn.disabled = false; btn.textContent = 'Confirmar reserva';
+    err.textContent = 'No se pudo reservar: ' + e.message + '. Intenta de nuevo.'; err.hidden = false;
+  }
+}
+function copiar(t){ (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => toast('Código copiado 💗'), () => toast('Tu código: ' + t)); }
+
+/* ═════════ Asistencia obligatoria después de reservar ═════════ */
+function formAsistenciaHTML(nombre){
+  return `
+    <div class="must" id="must">
+      <div class="must-head"><span>Paso 2 de 2</span><b>Confirma tu asistencia</b><small>Es obligatorio para terminar tu reserva 💗</small></div>
+      <label class="f" for="a-name">Tu nombre</label>
+      <input class="inp" id="a-name" maxlength="60" value="${esc(nombre || store.get('nombre'))}">
+      <label class="f">¿Asistirás al baby shower?</label>
+      <div class="seg" id="a-seg">
+        <label><input type="radio" name="a-asiste" value="Sí"><span>¡Sí, allá estaré! 💗</span></label>
+        <label><input type="radio" name="a-asiste" value="No"><span>No podré ir</span></label>
+      </div>
+      <div id="a-people-wrap" hidden>
+        <label class="f" for="a-people">¿Cuántas personas (contándote)?</label>
+        <select class="inp" id="a-people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
+      </div>
+      <button class="main-btn" id="a-go" style="margin-top:14px">Confirmar asistencia</button>
+      <p class="msg-err" id="a-err" hidden></p>
+    </div>`;
+}
+
+function activarAsistenciaObligatoria(){
+  obligatorio = true;
+  $('#sheet').classList.add('locked');
+  const seg = $('#a-seg');
+  seg.addEventListener('change', () => {
+    const v = (seg.querySelector('input:checked') || {}).value;
+    $('#a-people-wrap').hidden = v !== 'Sí';
+  });
+  let req = null;
+  $('#a-go').onclick = async () => {
+    const btn = $('#a-go'), err = $('#a-err');
+    const nombre = $('#a-name').value.trim();
+    const sel = seg.querySelector('input:checked');
+    if (nombre.length < 2){ err.textContent = 'Escribe tu nombre, por favor 🦋'; err.hidden = false; return; }
+    if (!sel){ err.textContent = 'Cuéntanos si asistirás 💗'; err.hidden = false; return; }
+    err.hidden = true; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Enviando…';
+    req = req || rid();
+    try{
+      await apiPost({ action:'rsvp', nombre, asiste: sel.value, personas: sel.value === 'Sí' ? $('#a-people').value : 0, mensaje:'', clave: Mis.clave(), reqId: req });
+      store.set('rsvp', sel.value); store.set('nombre', nombre);
+      obligatorio = false; $('#sheet').classList.remove('locked');
+      const si = sel.value === 'Sí';
+      $('#must').innerHTML = `<div class="must-done"><div class="big">${si ? '💗' : '🦋'}</div>
+        <b>${si ? '¡Te esperamos!' : '¡Gracias por avisarnos!'}</b>
+        <small>${si ? EVENTO.textoFecha : 'Gracias por tu regalo para María Paz.'}</small></div>
+        <button class="main-btn" onclick="cerrarModal()">Listo, ver la lista</button>`;
+      marcarRsvpHecho(nombre, si);
+      if (si) celebrar();
+    }catch(e){
+      btn.disabled = false; btn.textContent = 'Confirmar asistencia';
+      err.textContent = 'No se pudo enviar: ' + e.message + '. Intenta de nuevo.'; err.hidden = false;
+    }
+  };
+  setTimeout(() => { const m = $('#must'); if (m) m.scrollIntoView({ behavior:'smooth', block:'start' }); }, 900);
+}
+
+// Si alguien reservó pero cerró la página sin confirmar asistencia, se le pide al volver
+function pedirAsistenciaPendiente(){
+  if (store.get('rsvp') || !(Mis.get().items || []).length) return;
+  $('#sheet').innerHTML = `<button class="x" onclick="cerrarModal()" aria-label="Cerrar">✕</button><div class="thanks">
+      <div class="big">🦋</div>
+      <h3>¡Ya casi terminas!</h3>
+      <p class="sub">Reservaste tu regalo para María Paz, solo falta confirmar si nos acompañas.</p>
+      ${formAsistenciaHTML(store.get('nombre'))}
+    </div>`;
+  $('#modal').classList.add('open');
+  activarAsistenciaObligatoria();
+}
+
+/* ═══════════════════════ Asistencia (menú) ═══════════════════════ */
+function marcarRsvpHecho(nombre, si){
+  $('#rsvpForm').innerHTML = `<div class="thanks"><div class="big">${si ? '💗' : '🦋'}</div>
+    <h3 class="script" style="font-size:30px;color:var(--brown);font-weight:400;margin:8px 0">${si ? '¡Te esperamos!' : '¡Gracias por avisarnos!'}</h3>
+    <p class="sub">${esc(nombre)}, tu respuesta ya quedó registrada.${si ? '<br>' + EVENTO.textoFecha : ''}</p>
+    <button class="link-btn" onclick="store.del('rsvp');location.reload()">Cambiar mi respuesta</button></div>`;
+}
+function pintarRsvp(){
+  const r = store.get('rsvp');
+  if (r) { marcarRsvpHecho(store.get('nombre'), r === 'Sí'); return; }
+  if (!$('#r-name').value) $('#r-name').value = store.get('nombre');
+}
+$('#r-seg').addEventListener('change', () => {
+  const v = ($('#r-seg input:checked') || {}).value;
+  $('#r-people-wrap').hidden = v !== 'Sí';
+});
+let reqRsvp = null;
+$('#r-go').onclick = async () => {
+  const btn = $('#r-go'), err = $('#r-err');
+  const nombre = $('#r-name').value.trim(), sel = $('#r-seg input:checked');
+  if (nombre.length < 2){ err.textContent = 'Escribe tu nombre, por favor 🦋'; err.hidden = false; return; }
+  if (!sel){ err.textContent = 'Cuéntanos si asistirás 💗'; err.hidden = false; return; }
+  err.hidden = true; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Enviando…';
+  reqRsvp = reqRsvp || rid();
+  try{
+    await apiPost({ action:'rsvp', nombre, asiste: sel.value, personas: sel.value === 'Sí' ? $('#r-people').value : 0, mensaje: $('#r-msg').value.trim(), clave: Mis.clave(), reqId: reqRsvp });
+    reqRsvp = null;
+    store.set('rsvp', sel.value); store.set('nombre', nombre);
+    marcarRsvpHecho(nombre, sel.value === 'Sí');
+    if (sel.value === 'Sí') celebrar();
+  }catch(e){
+    btn.disabled = false; btn.textContent = 'Confirmar asistencia';
+    err.textContent = 'No se pudo enviar: ' + e.message + '. Intenta de nuevo.'; err.hidden = false;
+  }
+};
+
+/* ═══════════════════════ Mis reservas: editar / eliminar / cambiar ═══════════════════════ */
+async function pintarMis(refrescar){
+  const box = $('#misBox'), clave = Mis.clave();
+  if (!clave){
+    box.innerHTML = `<p class="sub">Aún no tienes reservas en este celular.</p>
+      <label class="f" for="k-in">¿Reservaste desde otro celular? Escribe tu código de 6 letras</label>
+      <input class="inp" id="k-in" maxlength="6" placeholder="Ej. K7MP2Q" style="text-transform:uppercase;letter-spacing:.2em">
+      <button class="main-btn" id="k-go" style="margin-top:12px">Ver mi regalo</button>
+      <p class="msg-err" id="k-err" hidden></p>
+      <button class="link-btn" data-go="regalos">Elegir un regalo</button>`;
+    $('#k-go').onclick = async () => {
+      const k = $('#k-in').value.toUpperCase().replace(/[^A-Z0-9]/g, ''), err = $('#k-err');
+      if (k.length !== 6){ err.textContent = 'El código tiene 6 caracteres.'; err.hidden = false; return; }
+      try{
+        const j = await apiGet({ action:'mis', clave:k });
+        if (!j.items.length){ err.textContent = 'No encontramos reservas con ese código.'; err.hidden = false; return; }
+        Mis.set(j); store.set('nombre', j.nombre); pintarMis();
+      }catch(e){ err.textContent = e.message; err.hidden = false; }
+    };
+    return;
+  }
+  const d = Mis.get();
+  render(d);
+  if (refrescar){
+    try{ const j = await apiGet({ action:'mis', clave }); Mis.set(j); render(Mis.get()); }catch(e){}
+  }
+  function render(d){
+    const items = d.items || [];
+    box.innerHTML = `
+      <div class="code" style="margin-top:0"><div><small>Tu código personal</small><b>${esc(clave)}</b></div><button onclick="copiar('${esc(clave)}')">Copiar</button></div>
+      <label class="f" for="e-name">Tu nombre en la lista</label>
+      <div style="display:flex;gap:8px"><input class="inp" id="e-name" maxlength="60" value="${esc(d.nombre || store.get('nombre'))}"><button class="mini" id="e-go" style="flex:0 0 auto">Guardar</button></div>
+      <label class="f">Tus regalos</label>
+      ${items.length ? items.map(it => `<div class="mine-item"><span>🦋 ${esc(it.regalo)}</span>
+          <button class="mini" data-cambiar="${esc(it.id)}">Cambiar</button><button class="mini del" data-borrar="${esc(it.id)}">Eliminar</button></div>`).join('')
+        : '<p class="sub">No tienes regalos reservados ahora.</p>'}
+      <button class="main-btn pink" data-go="regalos" style="margin-top:14px">Agregar otro regalo</button>
+      <p class="msg-err" id="e-err" hidden></p>`;
+    $('#e-go').onclick = () => accion({ action:'editar', nombre: $('#e-name').value.trim() }, 'Nombre actualizado 💗');
+    $$('[data-borrar]').forEach(b => b.onclick = () => {
+      const it = items.find(x => x.id === b.dataset.borrar);
+      abrirModal(`<h3>¿Eliminar este regalo?</h3><p class="sub">${esc(it.regalo)}</p><p class="sub">El cupo quedará libre para otra persona.</p>
+        <button class="main-btn" id="del-ok" style="margin-top:12px">Sí, eliminar</button>
+        <button class="link-btn" onclick="cerrarModal()">Cancelar</button>`);
+      $('#del-ok').onclick = async () => { cerrarModal(); await accion({ action:'borrar', id: it.id }, 'Regalo eliminado'); };
+    });
+    $$('[data-cambiar]').forEach(b => b.onclick = () => abrirCambio(b.dataset.cambiar));
+  }
+}
+
+async function accion(body, okMsg){
+  const err = $('#e-err');
+  try{
+    const j = await apiPost(Object.assign({ clave: Mis.clave(), reqId: rid() }, body));
+    Mis.set(j); if (body.nombre) store.set('nombre', body.nombre);
+    if (j.regalos) regalos = j.regalos;
+    toast(okMsg); pintarMis();
+  }catch(e){ if (err){ err.textContent = e.message; err.hidden = false; } else toast(e.message); }
+}
+
+async function abrirCambio(desde){
+  abrirModal('<div class="loading"><span class="spin" style="border-color:var(--pink-l);border-top-color:var(--pink)"></span> Buscando regalos disponibles…</div>');
+  try{ if (!regalos.length) regalos = (await apiGet({ action:'list' })).regalos; }catch(e){}
+  const mios = Mis.ids();
+  const libres = regalos.filter(g => !mios.has(g.id) && g.cupos.some(c => !c.nombre));
+  const actual = regalos.find(g => g.id === desde);
+  $('#sheet').innerHTML = `<button class="x" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
+    <h3>Cambiar mi regalo</h3>
+    <p class="sub">Tienes: <b>${esc(actual ? actual.regalo : desde)}</b></p>
+    <label class="f" for="c-sel">Cámbialo por:</label>
+    <select class="inp" id="c-sel">${libres.map(g => `<option value="${esc(g.id)}">${esc(g.regalo)}</option>`).join('')}</select>
+    <button class="main-btn" id="c-go" style="margin-top:14px" ${libres.length ? '' : 'disabled'}>Hacer el cambio</button>
+    <p class="msg-err" id="c-err" ${libres.length ? 'hidden' : ''}>${libres.length ? '' : 'No hay otros regalos disponibles.'}</p>`;
+  $('#c-go').onclick = async () => {
+    const btn = $('#c-go'); btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Cambiando…';
+    try{
+      const j = await apiPost({ action:'cambiar', clave: Mis.clave(), desde, hacia: $('#c-sel').value, reqId: rid() });
+      Mis.set(j); regalos = j.regalos || regalos;
+      cerrarModal(); toast('¡Regalo cambiado! 🦋'); pintarMis();
+    }catch(e){
+      if (e.data && e.data.regalos) regalos = e.data.regalos;
+      btn.disabled = false; btn.textContent = 'Hacer el cambio';
+      $('#c-err').textContent = e.message; $('#c-err').hidden = false;
+    }
+  };
+}
+
+/* ═══════════════════════ Información ═══════════════════════ */
+$('#mapBtn').href = EVENTO.mapa;
+(function(){
+  const f = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, '');
+  const p = new URLSearchParams({ action:'TEMPLATE', text:'Baby Shower de María Paz 🦋', dates: f(EVENTO.fecha) + '/' + f(EVENTO.fin),
+    details:'¡Te esperamos! Elige tu regalo en: ' + location.href.split('#')[0], location: EVENTO.lugar });
+  $('#calBtn').href = 'https://calendar.google.com/calendar/render?' + p.toString();
+})();
+function tick(){
+  let ms = EVENTO.fecha - new Date();
+  if (ms <= 0){
+    $('#count').style.display = 'none';
+    $('#countLbl').textContent = new Date() < EVENTO.fin ? '¡Hoy es el gran día! 💗' : '¡Gracias por acompañarnos! 🦋';
+    return;
+  }
+  const d = Math.floor(ms / 864e5); ms -= d * 864e5;
+  const h = Math.floor(ms / 36e5); ms -= h * 36e5;
+  const m = Math.floor(ms / 6e4); const s = Math.floor((ms - m * 6e4) / 1e3);
+  $('#cd-d').textContent = d; $('#cd-h').textContent = h; $('#cd-m').textContent = m; $('#cd-s').textContent = s;
+}
+tick(); setInterval(tick, 1000);
+
+/* ═══════════════════════ Mariposas ═══════════════════════ */
+const BF_COLORS = [['#f4b9c6','#de9aa7'],['#f7cfd8','#e6a9b6'],['#efc0c9','#d98fa1'],['#f9dde3','#eab3bf']];
+function butterflySVG(c){
+  const [a, b] = c, g = 'g' + Math.random().toString(36).slice(2, 7);
+  return `<svg viewBox="0 0 100 80"><defs>
+      <radialGradient id="${g}" cx="50%" cy="45%" r="65%"><stop offset="0" stop-color="#fff" stop-opacity=".9"/><stop offset=".45" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></radialGradient></defs>
+    <g class="wl"><path d="M49 40 C30 2 4 6 8 24 C11 37 30 40 49 41Z" fill="url(#${g})" opacity=".92"/>
+      <path d="M49 42 C32 44 16 56 24 70 C31 78 44 64 49 44Z" fill="url(#${g})" opacity=".85"/></g>
+    <g class="wr"><path d="M51 40 C70 2 96 6 92 24 C89 37 70 40 51 41Z" fill="url(#${g})" opacity=".92"/>
+      <path d="M51 42 C68 44 84 56 76 70 C69 78 56 64 51 44Z" fill="url(#${g})" opacity=".85"/></g>
+    <ellipse cx="50" cy="44" rx="2.2" ry="15" fill="#b04a68"/>
+    <path d="M49.5 30 C46 20 42 16 39 14 M50.5 30 C54 20 58 16 61 14" stroke="#b04a68" stroke-width="1" fill="none" stroke-linecap="round"/></svg>`;
+}
+(function(){
+  const box = $('#butterflies');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const n = innerWidth < 600 ? 8 : 12;
+  const bfs = [];
+  for (let i = 0; i < n; i++){
+    const el = document.createElement('div');
+    el.className = 'bf';
+    const size = 32 + Math.random() * 34;
+    el.style.width = size + 'px';
+    el.style.setProperty('--flap', (0.28 + Math.random() * 0.3).toFixed(2) + 's');
+    el.innerHTML = butterflySVG(BF_COLORS[i % BF_COLORS.length]);
+    box.appendChild(el);
+    bfs.push({ el, x: Math.random() * innerWidth, y: Math.random() * innerHeight, a: Math.random() * 6.28,
+      sp: 0.25 + Math.random() * 0.45, wob: Math.random() * 100, size });
+  }
+  if (reduce){ bfs.forEach(b => b.el.style.transform = `translate(${b.x}px,${b.y}px)`); return; }
+  let last = performance.now();
+  function frame(t){
+    const dt = Math.min(50, t - last) / 16.7; last = t;
+    const W = innerWidth, H = innerHeight;
+    bfs.forEach(b => {
+      b.wob += 0.02 * dt;
+      b.a += (Math.sin(b.wob * 1.3) * 0.02 + (Math.random() - .5) * 0.02) * dt;
+      b.x += Math.cos(b.a) * b.sp * dt;
+      b.y += Math.sin(b.a) * b.sp * dt + Math.sin(b.wob * 3) * 0.35 * dt;
+      if (b.x < -60) b.x = W + 40; if (b.x > W + 60) b.x = -40;
+      if (b.y < -60) b.y = H + 40; if (b.y > H + 60) b.y = -40;
+      const rot = Math.cos(b.a) * 18;
+      b.el.style.transform = `translate(${b.x}px,${b.y}px) rotate(${rot}deg)`;
+    });
+    requestAnimationFrame(frame);
+  }
+  requestAnimationFrame(frame);
+})();
+
+function celebrar(){
+  const em = ['🦋','💗','🌸','🎀','✨'];
+  for (let i = 0; i < 26; i++){
+    const s = document.createElement('div');
+    s.className = 'conf'; s.textContent = em[i % em.length];
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.fontSize = (16 + Math.random() * 18) + 'px';
+    s.style.animationDuration = (2.4 + Math.random() * 2) + 's';
+    s.style.animationDelay = (Math.random() * .6) + 's';
+    document.body.appendChild(s);
+    setTimeout(() => s.remove(), 5200);
+  }
+}
+
+/* ═══════════════════════ Música ═══════════════════════ */
+(function(){
+  const a = $('#bgm'), btn = $('#music'), hint = $('#hint');
+  a.volume = 0.55;
+  let silencio = store.get('mute') === '1';
+  const ui = () => { const on = !a.paused; btn.textContent = on ? '🎵' : '🔇'; btn.classList.toggle('playing', on); };
+  const ocultarHint = () => { hint.style.opacity = 0; setTimeout(() => hint.remove(), 600); };
+  const play = () => a.play().then(() => { ui(); ocultarHint(); }).catch(() => ui());
+  if (silencio) { ocultarHint(); } else { play(); } // muchos celulares bloquean esto hasta el primer toque
+  const primerToque = e => {
+    if (e.target.closest && e.target.closest('#music')) return;
+    if (!silencio && a.paused) play();
+    ['pointerdown','touchstart','keydown','scroll'].forEach(ev => removeEventListener(ev, primerToque, true));
+  };
+  ['pointerdown','touchstart','keydown','scroll'].forEach(ev => addEventListener(ev, primerToque, { capture:true, passive:true }));
+  btn.onclick = () => {
+    if (a.paused){ silencio = false; store.set('mute', '0'); play(); }
+    else { a.pause(); silencio = true; store.set('mute', '1'); ui(); ocultarHint(); }
+  };
+  document.addEventListener('visibilitychange', () => { if (document.hidden) a.pause(); else if (!silencio) play(); });
+  setTimeout(() => { if (document.getElementById('hint')) ocultarHint(); }, 9000);
+  ui();
+})();
+
+/* ═══════════════════════ Inicio ═══════════════════════ */
+const inicial = location.hash.slice(1);
+if (['regalos','info','rsvp','mis'].includes(inicial)) ir(inicial);
+setInterval(() => { if (vista === 'regalos' && !$('#modal').classList.contains('open')) cargar(true); }, 25000);
+pedirAsistenciaPendiente();
+</script>
+</body>
+</html>
