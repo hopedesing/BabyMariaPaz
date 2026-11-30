@@ -347,7 +347,7 @@ footer{text-align:center;position:relative;z-index:1}
 <script>
 /* ═══════════════════════ CONFIGURACIÓN ═══════════════════════ */
 // 👉 Pega aquí la URL /exec de tu implementación de Apps Script
-const API = 'PEGA_AQUI_TU_URL_DE_APPS_SCRIPT';
+const API = 'https://script.google.com/macros/s/AKfycbxAA-kaPJyb00MQpwc8CFiDONIySlk1_pnvLeCMPNLd0_K3X-3yTX0qQAXkG39EKuWxng/exec';
 const EVENTO = {
   nombre: 'María Paz',
   fecha: new Date('2026-12-19T15:00:00-05:00'),
