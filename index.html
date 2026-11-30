@@ -315,7 +315,7 @@ footer{text-align:center;position:relative;z-index:1}
         <label class="f" for="r-people">¿Cuántas personas (contándote)?</label>
         <select class="inp" id="r-people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
       </div>
-      <label class="f" for="r-msg">Mensaje para los papás (opcional)</label>
+      <label class="f" for="r-msg">Mensaje para María Paz y sus papás (opcional)</label>
       <textarea class="inp" id="r-msg" maxlength="400" placeholder="Unas palabras bonitas para María Paz…"></textarea>
       <button class="main-btn" id="r-go" style="margin-top:16px">Confirmar asistencia</button>
       <p class="msg-err" id="r-err" hidden></p>
@@ -523,7 +523,7 @@ async function enviarReserva(){
     const j = await apiPost({ action: 'reserve', nombre, mensaje, ids: Array.from(elegidos), clave: Mis.clave(), reqId: reqPendiente });
     reqPendiente = null;
     Mis.set({ clave: j.clave, nombre, items: j.items });
-    store.set('nombre', nombre);
+    store.set('nombre', nombre); if (mensaje) store.set('msg', mensaje);
     regalos = j.regalos || regalos; elegidos.clear(); pintar();
     const ok = j.reservados || [], no = j.agotados || [], ya = j.yaTenias || [];
     $('#sheet').innerHTML = `<button class="x" onclick="cerrarModal()" aria-label="Cerrar">✕</button>
@@ -561,6 +561,8 @@ function formAsistenciaHTML(nombre){
         <label class="f" for="a-people">¿Cuántas personas (contándote)?</label>
         <select class="inp" id="a-people"><option>1</option><option selected>2</option><option>3</option><option>4</option><option>5</option><option>6</option></select>
       </div>
+      <label class="f" for="a-msg">Mensaje para María Paz y sus papás (opcional)</label>
+      <textarea class="inp" id="a-msg" maxlength="400" placeholder="Unas palabras bonitas para María Paz…">${esc(store.get('msg'))}</textarea>
       <button class="main-btn" id="a-go" style="margin-top:14px">Confirmar asistencia</button>
       <p class="msg-err" id="a-err" hidden></p>
     </div>`;
@@ -584,7 +586,7 @@ function activarAsistenciaObligatoria(){
     err.hidden = true; btn.disabled = true; btn.innerHTML = '<span class="spin"></span> Enviando…';
     req = req || rid();
     try{
-      await apiPost({ action:'rsvp', nombre, asiste: sel.value, personas: sel.value === 'Sí' ? $('#a-people').value : 0, mensaje:'', clave: Mis.clave(), reqId: req });
+      await apiPost({ action:'rsvp', nombre, asiste: sel.value, personas: sel.value === 'Sí' ? $('#a-people').value : 0, mensaje: $('#a-msg').value.trim(), clave: Mis.clave(), reqId: req });
       store.set('rsvp', sel.value); store.set('nombre', nombre);
       obligatorio = false; $('#sheet').classList.remove('locked');
       const si = sel.value === 'Sí';
